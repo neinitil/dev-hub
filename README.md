@@ -2,7 +2,6 @@
 
 Единый веб-портал и полигон микросервисной архитектуры с общим входным шлюзом **Nginx Reverse Proxy**, объединяющий три независимых асинхронных сервиса на **Python 3.12 + FastAPI** и единый SPA-интерфейс на **React + TypeScript + Tailwind CSS**.
 
-[![CI Status](https://github.com)](https://github.com)
 
 ---
 
@@ -74,7 +73,7 @@
 
 1. Клонируйте репозиторий и создайте файл `.env` в корне проекта:
    ```bash
-   git clone https://github.com
+   git clone https://github.com/neinitil/dev-hub                  
    cd dev-hub
    ```
    Пример содержимого `.env`:
