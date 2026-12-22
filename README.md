@@ -2,7 +2,7 @@
 
 Единый веб-портал и полигон микросервисной архитектуры с общим входным шлюзом **Nginx Reverse Proxy**, объединяющий три независимых асинхронных сервиса на **Python 3.12 + FastAPI** и единый SPA-интерфейс на **React + TypeScript + Tailwind CSS**.
 
-![CI Status](https://github.com)
+[![CI Status](https://github.com)](https://github.com)
 
 ---
 
