@@ -29,6 +29,58 @@ services:
   frontend:
     build: ./frontend
     restart: unless-stopped
+  price_tracker:
+    build: ./services/price_tracker
+    volumes:
+      - ./services/price_tracker:/app
+    env_file:
+      - .env
+    depends_on:
+      - postgres
+      - redis
+    restart: unless-stopped
+  link_shortener:
+    build: ./services/link_shortener
+    volumes:
+      - ./services/link_shortener:/app
+    env_file:
+      - .env
+    depends_on:
+      - postgres
+      - redis
+    restart: unless-stopped
+  realtime_board:
+    build: ./services/realtime_board
+    volumes:
+      - ./services/realtime_board:/app
+    env_file:
+      - .env
+    depends_on:
+      - postgres
+      - redis
+    restart: unless-stopped
+  tracker_worker:
+    build: ./services/price_tracker
+    command: taskiq worker app.tasks:broker
+    volumes:
+      - ./services/price_tracker:/app
+    env_file:
+      - .env
+    depends_on:
+      - postgres
+      - redis
+    restart: unless-stopped
+  tracker_scheduler:
+    build: ./services/price_tracker
+    command: taskiq scheduler app.tasks:scheduler
+    volumes:
+      - ./services/price_tracker:/app
+    env_file:
+      - .env
+    depends_on:
+      - postgres
+      - redis
+    restart: unless-stopped
 volumes:
   postgres_data:
   redis_data:

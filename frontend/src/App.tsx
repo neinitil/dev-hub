@@ -1,5 +1,7 @@
 import { useState, useEffect, type FormEvent } from 'react';
 import { Activity, TrendingDown, Link2, Kanban, Plus, RefreshCw, Trash2, Server, CheckCircle2, XCircle } from 'lucide-react';
+import { ShortenerTab } from './ShortenerTab';
+import { BoardTab } from './BoardTab';
 
 type Tab = 'hub' | 'tracker' | 'shortener' | 'board';
 
@@ -314,14 +316,9 @@ export default function App() {
           </div>
         )}
 
-        {(activeTab === 'shortener' || activeTab === 'board') && (
-          <div className="bg-slate-900 border border-slate-800 rounded-2xl p-12 text-center">
-            <h3 className="text-lg font-bold mb-2">Модуль в очереди на разработку</h3>
-            <p className="text-slate-400 text-sm">
-              Сначала запустим бэкенд Модуля 1 (Price Tracker), а затем подключим интерфейс сюда!
-            </p>
-          </div>
-        )}
+{activeTab === 'shortener' && <ShortenerTab />}
+
+{activeTab === 'board' && <BoardTab />}
       </main>
     </div>
   );
